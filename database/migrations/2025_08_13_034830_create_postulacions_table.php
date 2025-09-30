@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('postulacions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('vacante_id')->constrained()->onDelete('cascade');
+            $table->string('estudiante_nombre');
+            $table->string('estudiante_matricula');
+            $table->string('estudiante_correo');
+            $table->string('estudiante_semestre');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('postulacions');
+    }
+};
